@@ -16,9 +16,11 @@ function leerContexto(valor: unknown): ContextoRecibido | null {
     return null;
   }
   const { url, titulo } = valor as Record<string, unknown>;
+  if (url !== undefined && typeof url !== "string") return null;
+  if (titulo !== undefined && typeof titulo !== "string") return null;
   return {
-    url: typeof url === "string" ? url.trim() : "",
-    titulo: typeof titulo === "string" ? titulo.trim() : "",
+    url: url?.trim() ?? "",
+    titulo: titulo?.trim() ?? "",
   };
 }
 
@@ -38,6 +40,18 @@ export function validarConsulta(
 ) {
   const { pregunta, tramiteId, contexto: contextoRecibido } = req.body ?? {};
   const contexto = leerContexto(contextoRecibido);
+
+  if (pregunta !== undefined && typeof pregunta !== "string") {
+    return res.status(400).json({
+      error: "Solicitud inválida: 'pregunta' debe ser texto.",
+    });
+  }
+
+  if (contextoRecibido != null && !contexto) {
+    return res.status(400).json({
+      error: "Solicitud inválida: 'contexto' debe contener textos.",
+    });
+  }
 
   if (contexto) {
     if (contexto.url.length > integracion.largoUrlContexto) {
