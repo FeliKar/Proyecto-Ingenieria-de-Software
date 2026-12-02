@@ -52,6 +52,37 @@ Para comprobar que el backend levantó, abre http://localhost:3001/api/health: d
 
 Si el puerto 5173 está ocupado, Vite usa el siguiente libre (5174, 5175…) y lo muestra en la terminal.
 
+## Demo local con el portal simulado
+
+Para mostrar el widget dentro de un portal de trámites sin tocar el sitio
+municipal, usa:
+
+```bash
+npm run demo
+```
+
+`npm run demo` levanta el backend real y Vite en modo demo, y queda disponible
+en **http://localhost:5173/demo/**. La demo corre por HTTP local (sin
+certificado) y usa un portal simulado que conserva las URLs reales del portal
+(`/Tramites` y `/Tramites/ver/<slug>`), para que el widget lea la página actual
+igual que lo hará en producción.
+
+| Escenario | Qué muestra |
+|---|---|
+| Primera licencia clase B | Ficha completa con requisitos, pasos, vigencia y enlace oficial. |
+| Pago de permiso de circulación | La página sirve para primera vez y renovación: el widget ofrece las dos opciones en vez de adivinar. |
+| Atención veterinaria | Trámite del catálogo solo con nombre y enlace: no se inventan requisitos ni pasos. |
+| Slug inexistente | El asistente se abstiene y deriva al canal oficial. |
+
+La demo usa el backend real con los JSON de `backend/src/data` y no necesita
+red. Si tienes credenciales de Praxsuite en `backend/.env` y quieres forzar el
+modo local, define `PRAXSUITE_DISABLED=1` antes de ejecutar el comando.
+
+El widget vive en `frontend/src/widget/` (Web Component con Shadow DOM) y el
+portal simulado en `frontend/demo/`. Esta demo **no** incluye todavía el snippet
+de producción, reverse proxy ni instrucciones de despliegue en el sitio
+municipal.
+
 ## Fuente de datos: Praxsuite (opcional)
 
 El backend puede leer los trámites desde la base **MuniChatIA** en Praxsuite. Si

@@ -19,6 +19,11 @@ export interface CanalDerivacion {
   telefono?: string;
 }
 
+export interface ContextoPagina {
+  url?: string;
+  titulo?: string;
+}
+
 export interface ConsultaSuccess {
   encontrado: true;
   ficha: FichaTramite;
