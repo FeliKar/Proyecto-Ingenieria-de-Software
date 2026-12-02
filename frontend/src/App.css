@@ -33,12 +33,12 @@ body {
   color: var(--penalolen-texto);
 }
 
-.texto-grande {
-  font-size: 1.15rem;
+:root:has(.pagina-muni.texto-grande) {
+  font-size: 125%;
 }
 
-.texto-pequeno {
-  font-size: 0.9rem;
+:root:has(.pagina-muni.texto-pequeno) {
+  font-size: 90%;
 }
 
 /* Foco visible para navegación por teclado y lectores de pantalla */
@@ -900,6 +900,38 @@ select:focus-visible {
   border-color: #ffdd00;
 }
 
+.alto-contraste {
+  --penalolen-texto: #ffffff;
+  --penalolen-texto-suave: #ffffff;
+  --penalolen-marino: #ffffff;
+  --penalolen-superficie: #000000;
+  --penalolen-borde: #ffdd00;
+}
+
+.alto-contraste .hero-muni__destacado,
+.alto-contraste .confirmacion-voz,
+.alto-contraste .tramite-result .solo-enlace-aviso,
+.alto-contraste .error {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .estado-cargando,
+.alto-contraste .buscador__sin-soporte {
+  color: #ffdd00;
+}
+
+.alto-contraste .consulta-form input.consulta-form__input--alerta {
+  background: #000000;
+  box-shadow: inset 0 0 0 2px #ffdd00;
+}
+
+.alto-contraste .consulta-form input::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
 .alto-contraste .hero-muni__titulo,
 .alto-contraste .hero-muni__titulo strong,
 .alto-contraste .hero-muni__horario,
@@ -1165,6 +1197,14 @@ select:focus-visible {
   .consulta-form {
     border-radius: 14px;
     flex-direction: column;
+  }
+
+  .consulta-form input {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    padding: 0.65rem 1rem;
   }
 
   .consulta-form button {
