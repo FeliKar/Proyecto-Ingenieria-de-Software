@@ -932,6 +932,17 @@ select:focus-visible {
   opacity: 1;
 }
 
+.alto-contraste .enlace-panel {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .enlace-panel:hover {
+  background: #1f1f1f;
+  border-color: #ffdd00;
+}
+
 .alto-contraste .hero-muni__titulo,
 .alto-contraste .hero-muni__titulo strong,
 .alto-contraste .hero-muni__horario,
