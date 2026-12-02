@@ -43,20 +43,25 @@ function leerModoAccesibilidad(): boolean {
 
 interface Props {
   onNavegar: (ruta: string) => void;
+  altoContraste: boolean;
+  onToggleAltoContraste: () => void;
 }
 
 /**
  * Asistente para el vecino: consulta por texto o voz y nunca pide sesión.
  * El acceso de funcionarios está en `/panel` (US-05).
  */
-function ChatApp({ onNavegar }: Props) {
+function ChatApp({
+  onNavegar,
+  altoContraste,
+  onToggleAltoContraste,
+}: Props) {
   const [estado, setEstado] = useState<Estado>("idle");
   const [respuesta, setRespuesta] = useState<ConsultaResponse | null>(null);
   const [confirmandoVoz, setConfirmandoVoz] = useState(false);
   const [modoAccesibilidad, setModoAccesibilidad] =
     useState<boolean>(leerModoAccesibilidad);
   const [tamanoTexto, setTamanoTexto] = useState<TamanoTexto>("normal");
-  const [altoContraste, setAltoContraste] = useState(false);
 
   const voz = useSpeechRecognition();
   const confirmacionLeidaRef = useRef("");
@@ -156,7 +161,6 @@ function ChatApp({ onNavegar }: Props) {
 
   const clasesPagina = [
     "pagina-muni",
-    altoContraste ? "alto-contraste" : "",
     tamanoTexto === "grande" ? "texto-grande" : "",
     tamanoTexto === "pequeno" ? "texto-pequeno" : "",
   ]
@@ -227,7 +231,7 @@ function ChatApp({ onNavegar }: Props) {
         <button
           type="button"
           className={`barra-accesibilidad__btn barra-accesibilidad__btn--contraste ${altoContraste ? "barra-accesibilidad__btn--activo" : ""}`}
-          onClick={() => setAltoContraste((v) => !v)}
+          onClick={onToggleAltoContraste}
           aria-pressed={altoContraste}
           aria-label="Alternar alto contraste"
           title="Alternar alto contraste"

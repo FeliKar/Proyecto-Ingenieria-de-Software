@@ -32,6 +32,8 @@ type Estado = "cargando" | "sin-sesion" | "panel";
 
 interface Props {
   onNavegar: (ruta: string) => void;
+  altoContraste: boolean;
+  onToggleAltoContraste: () => void;
 }
 
 function mensajeDe(error: unknown, porDefecto: string): string {
@@ -44,7 +46,11 @@ function esSesionVencida(error: unknown): boolean {
   return error instanceof ErrorApi && error.status === 401;
 }
 
-export default function PanelPage({ onNavegar }: Props) {
+export default function PanelPage({
+  onNavegar,
+  altoContraste,
+  onToggleAltoContraste,
+}: Props) {
   const [estado, setEstado] = useState<Estado>("cargando");
   const [usuario, setUsuario] = useState<UsuarioPanel | null>(null);
   const [origen, setOrigen] = useState<"json" | "praxsuite">("json");
@@ -205,7 +211,15 @@ export default function PanelPage({ onNavegar }: Props) {
   }
 
   if (estado === "sin-sesion") {
-    return <LoginPage error={errorLogin} cargando={entrando} onLogin={manejarLogin} />;
+    return (
+      <LoginPage
+        error={errorLogin}
+        cargando={entrando}
+        onLogin={manejarLogin}
+        altoContraste={altoContraste}
+        onToggleAltoContraste={onToggleAltoContraste}
+      />
+    );
   }
 
   const visibles = tramites.filter((f) =>
@@ -221,6 +235,14 @@ export default function PanelPage({ onNavegar }: Props) {
             <span className="muni-header__etiqueta">Panel de funcionarios</span>
           </div>
           <div className="panel__acciones-cabecera">
+            <button
+              type="button"
+              className="boton-secundario"
+              onClick={onToggleAltoContraste}
+              aria-pressed={altoContraste}
+            >
+              Alto contraste
+            </button>
             {esAdmin && (
               <button
                 type="button"

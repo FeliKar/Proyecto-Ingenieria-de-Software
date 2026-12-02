@@ -908,6 +908,16 @@ select:focus-visible {
   --penalolen-borde: #ffdd00;
 }
 
+.alto-contraste .pagina-muni {
+  background: #000000;
+  color: #ffffff;
+}
+
+.alto-contraste .muni-header__etiqueta,
+.alto-contraste .muni-header__enlace:hover {
+  color: #ffdd00;
+}
+
 .alto-contraste .hero-muni__destacado,
 .alto-contraste .confirmacion-voz,
 .alto-contraste .tramite-result .solo-enlace-aviso,
@@ -1188,6 +1198,58 @@ select:focus-visible {
 .campo--rol select {
   font-weight: 600;
   min-width: 140px;
+}
+
+.alto-contraste .panel-login,
+.alto-contraste .panel-editor,
+.alto-contraste .panel-usuarios,
+.alto-contraste .panel-lista__item {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .campo input,
+.alto-contraste .campo textarea,
+.alto-contraste .campo select {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .campo input::placeholder,
+.alto-contraste .campo textarea::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+.alto-contraste .boton-secundario,
+.alto-contraste .boton-peligro {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .boton-secundario:hover,
+.alto-contraste .boton-peligro:hover {
+  background: #1f1f1f;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .boton-principal {
+  background: #ffdd00;
+  color: #000000;
+}
+
+.alto-contraste .boton-principal:hover:not(:disabled) {
+  background: #ffe84d;
+}
+
+.alto-contraste .panel-login__error,
+.alto-contraste .panel__mensaje {
+  background: #000000;
+  color: #ffdd00;
+  border: 1px solid #ffdd00;
 }
 
 /* ---------------------------------------------------------------------- */

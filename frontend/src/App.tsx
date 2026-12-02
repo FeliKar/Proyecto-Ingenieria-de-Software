@@ -3,6 +3,16 @@ import "./App.css";
 import ChatApp from "./components/ChatApp";
 import PanelPage from "./components/PanelPage";
 
+const CLAVE_ALTO_CONTRASTE = "munichat:alto-contraste";
+
+function leerAltoContraste(): boolean {
+  try {
+    return localStorage.getItem(CLAVE_ALTO_CONTRASTE) === "1";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Rutas de MuniChat (sin dependencias de router):
  *
@@ -18,6 +28,15 @@ function rutaActual(): string {
 
 function App() {
   const [ruta, setRuta] = useState<string>(rutaActual);
+  const [altoContraste, setAltoContraste] = useState(leerAltoContraste);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CLAVE_ALTO_CONTRASTE, altoContraste ? "1" : "0");
+    } catch {
+      // La preferencia sigue activa durante esta visita si no hay almacenamiento.
+    }
+  }, [altoContraste]);
 
   useEffect(() => {
     const alVolver = () => setRuta(rutaActual());
@@ -30,10 +49,22 @@ function App() {
     setRuta(destino);
   };
 
-  return ruta === "/panel" ? (
-    <PanelPage onNavegar={navegar} />
-  ) : (
-    <ChatApp onNavegar={navegar} />
+  return (
+    <div className={altoContraste ? "alto-contraste" : ""}>
+      {ruta === "/panel" ? (
+        <PanelPage
+          onNavegar={navegar}
+          altoContraste={altoContraste}
+          onToggleAltoContraste={() => setAltoContraste((activo) => !activo)}
+        />
+      ) : (
+        <ChatApp
+          onNavegar={navegar}
+          altoContraste={altoContraste}
+          onToggleAltoContraste={() => setAltoContraste((activo) => !activo)}
+        />
+      )}
+    </div>
   );
 }
 

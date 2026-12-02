@@ -6,16 +6,24 @@ import MuniFooter from "./MuniFooter";
  * Login del funcionario (US-05).
  *
  * Es una pantalla para el municipio, no para el vecino: el asistente nunca
- * pide cuenta. Por eso no tiene voz ni modo accesibilidad, solo formulario.
+ * pide cuenta. El modo visual se mantiene al navegar desde el asistente.
  */
 
 interface Props {
   error: string | null;
   cargando: boolean;
   onLogin: (email: string, password: string) => void;
+  altoContraste?: boolean;
+  onToggleAltoContraste?: () => void;
 }
 
-export default function LoginPage({ error, cargando, onLogin }: Props) {
+export default function LoginPage({
+  error,
+  cargando,
+  onLogin,
+  altoContraste = false,
+  onToggleAltoContraste,
+}: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -33,9 +41,21 @@ export default function LoginPage({ error, cargando, onLogin }: Props) {
             <LogoPenalolen variant="color" />
             <span className="muni-header__etiqueta">Panel de funcionarios</span>
           </div>
-          <a className="enlace-panel" href="/">
-            Volver al asistente
-          </a>
+          <div className="panel__acciones-cabecera">
+            {onToggleAltoContraste && (
+              <button
+                type="button"
+                className="boton-secundario"
+                onClick={onToggleAltoContraste}
+                aria-pressed={altoContraste}
+              >
+                Alto contraste
+              </button>
+            )}
+            <a className="enlace-panel" href="/">
+              Volver al asistente
+            </a>
+          </div>
         </div>
       </header>
 
