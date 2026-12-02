@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import LoginPage from "./LoginPage";
+import LogoPenalolen from "./LogoPenalolen";
+import MuniFooter from "./MuniFooter";
 import PanelEditor from "./PanelEditor";
 import PanelUsuarios from "./PanelUsuarios";
 import {
@@ -30,6 +32,8 @@ type Estado = "cargando" | "sin-sesion" | "panel";
 
 interface Props {
   onNavegar: (ruta: string) => void;
+  altoContraste: boolean;
+  onToggleAltoContraste: () => void;
 }
 
 function mensajeDe(error: unknown, porDefecto: string): string {
@@ -42,7 +46,11 @@ function esSesionVencida(error: unknown): boolean {
   return error instanceof ErrorApi && error.status === 401;
 }
 
-export default function PanelPage({ onNavegar }: Props) {
+export default function PanelPage({
+  onNavegar,
+  altoContraste,
+  onToggleAltoContraste,
+}: Props) {
   const [estado, setEstado] = useState<Estado>("cargando");
   const [usuario, setUsuario] = useState<UsuarioPanel | null>(null);
   const [origen, setOrigen] = useState<"json" | "praxsuite">("json");
@@ -203,7 +211,15 @@ export default function PanelPage({ onNavegar }: Props) {
   }
 
   if (estado === "sin-sesion") {
-    return <LoginPage error={errorLogin} cargando={entrando} onLogin={manejarLogin} />;
+    return (
+      <LoginPage
+        error={errorLogin}
+        cargando={entrando}
+        onLogin={manejarLogin}
+        altoContraste={altoContraste}
+        onToggleAltoContraste={onToggleAltoContraste}
+      />
+    );
   }
 
   const visibles = tramites.filter((f) =>
@@ -211,36 +227,54 @@ export default function PanelPage({ onNavegar }: Props) {
   );
 
   return (
-    <main className="panel">
-      <header className="panel__cabecera">
-        <div>
-          <h1>Panel de funcionarios</h1>
-          <p className="subtitulo">
-            {usuario?.nombre} · {usuario?.rol} · datos desde{" "}
-            {origen === "praxsuite" ? "Praxsuite" : "los JSON locales"}
-          </p>
-        </div>
-        <div className="panel__acciones-cabecera">
-          {esAdmin && (
+    <div className="pagina-muni">
+      <header className="muni-header">
+        <div className="muni-header__inner">
+          <div className="muni-header__marca">
+            <LogoPenalolen variant="color" />
+            <span className="muni-header__etiqueta">Panel de funcionarios</span>
+          </div>
+          <div className="panel__acciones-cabecera">
             <button
               type="button"
               className="boton-secundario"
-              onClick={() => {
-                setMostrarUsuarios((v) => !v);
-                setErrorUsuarios(null);
-              }}
+              onClick={onToggleAltoContraste}
+              aria-pressed={altoContraste}
             >
-              {mostrarUsuarios ? "Ocultar funcionarios" : "Funcionarios"}
+              Alto contraste
             </button>
-          )}
-          <button type="button" className="boton-secundario" onClick={() => onNavegar("/")}>
-            Ir al asistente
-          </button>
-          <button type="button" className="boton-secundario" onClick={manejarSalir}>
-            Cerrar sesión
-          </button>
+            {esAdmin && (
+              <button
+                type="button"
+                className="boton-secundario"
+                onClick={() => {
+                  setMostrarUsuarios((v) => !v);
+                  setErrorUsuarios(null);
+                }}
+              >
+                {mostrarUsuarios ? "Ocultar funcionarios" : "Funcionarios"}
+              </button>
+            )}
+            <button type="button" className="boton-secundario" onClick={() => onNavegar("/")}>
+              Ir al asistente
+            </button>
+            <button type="button" className="boton-secundario" onClick={manejarSalir}>
+              Cerrar sesión
+            </button>
+          </div>
         </div>
       </header>
+
+      <main className="panel">
+        <header className="panel__cabecera">
+          <div>
+            <h1>Panel de funcionarios</h1>
+            <p className="subtitulo">
+              {usuario?.nombre} · {usuario?.rol} · datos desde{" "}
+              {origen === "praxsuite" ? "Praxsuite" : "los JSON locales"}
+            </p>
+          </div>
+        </header>
 
       {mensaje && (
         <p className="panel__mensaje" role="status">
@@ -341,6 +375,8 @@ export default function PanelPage({ onNavegar }: Props) {
           </ul>
         </>
       )}
-    </main>
+      </main>
+      <MuniFooter />
+    </div>
   );
 }

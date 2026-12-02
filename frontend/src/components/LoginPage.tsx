@@ -1,19 +1,29 @@
 import { useState, type FormEvent } from "react";
+import LogoPenalolen from "./LogoPenalolen";
+import MuniFooter from "./MuniFooter";
 
 /**
  * Login del funcionario (US-05).
  *
  * Es una pantalla para el municipio, no para el vecino: el asistente nunca
- * pide cuenta. Por eso no tiene voz ni modo accesibilidad, solo formulario.
+ * pide cuenta. El modo visual se mantiene al navegar desde el asistente.
  */
 
 interface Props {
   error: string | null;
   cargando: boolean;
   onLogin: (email: string, password: string) => void;
+  altoContraste?: boolean;
+  onToggleAltoContraste?: () => void;
 }
 
-export default function LoginPage({ error, cargando, onLogin }: Props) {
+export default function LoginPage({
+  error,
+  cargando,
+  onLogin,
+  altoContraste = false,
+  onToggleAltoContraste,
+}: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -24,18 +34,40 @@ export default function LoginPage({ error, cargando, onLogin }: Props) {
   };
 
   return (
-    <main className="panel">
-      <header className="panel__cabecera">
-        <div>
-          <h1>Panel de funcionarios</h1>
-          <p className="subtitulo">Municipalidad de Peñalolén · MuniChat</p>
+    <div className="pagina-muni">
+      <header className="muni-header">
+        <div className="muni-header__inner">
+          <div className="muni-header__marca">
+            <LogoPenalolen variant="color" />
+            <span className="muni-header__etiqueta">Panel de funcionarios</span>
+          </div>
+          <div className="panel__acciones-cabecera">
+            {onToggleAltoContraste && (
+              <button
+                type="button"
+                className="boton-secundario"
+                onClick={onToggleAltoContraste}
+                aria-pressed={altoContraste}
+              >
+                Alto contraste
+              </button>
+            )}
+            <a className="enlace-panel" href="/">
+              Volver al asistente
+            </a>
+          </div>
         </div>
-        <a className="panel__volver" href="/">
-          Volver al asistente
-        </a>
       </header>
 
-      <form className="panel-login" onSubmit={handleSubmit}>
+      <main className="panel">
+        <header className="panel__cabecera">
+          <div>
+            <h1>Panel de funcionarios</h1>
+            <p className="subtitulo">Municipalidad de Peñalolén · MuniChat</p>
+          </div>
+        </header>
+
+        <form className="panel-login" onSubmit={handleSubmit}>
         <h2>Iniciar sesión</h2>
         <p className="panel-login__ayuda">
           Entra con tu usuario municipal para actualizar el catálogo de
@@ -78,5 +110,8 @@ export default function LoginPage({ error, cargando, onLogin }: Props) {
         </button>
       </form>
     </main>
+
+    <MuniFooter />
+  </div>
   );
 }

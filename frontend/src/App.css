@@ -1,93 +1,330 @@
+:root {
+  --penalolen-azul: #0052b4;
+  --penalolen-azul-hover: #003f8c;
+  --penalolen-marino: #1e2b58;
+  --penalolen-naranjo: #f58220;
+  --penalolen-rojo: #c8102e;
+  --penalolen-fondo: #ffffff;
+  --penalolen-superficie: #f6f7f9;
+  --penalolen-borde: #e0e4e8;
+  --penalolen-texto: #2d3748;
+  --penalolen-texto-suave: #5a6577;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #f5f7fa;
-  color: #1f2933;
+  font-family: "Open Sans", system-ui, -apple-system, sans-serif;
+  background: var(--penalolen-fondo);
+  color: var(--penalolen-texto);
+  line-height: 1.5;
 }
 
-.app {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-.app__cabecera {
+.pagina-muni {
+  min-height: 100vh;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  background: var(--penalolen-fondo);
+  color: var(--penalolen-texto);
+}
+
+:root:has(.pagina-muni.texto-grande) {
+  font-size: 125%;
+}
+
+:root:has(.pagina-muni.texto-pequeno) {
+  font-size: 90%;
+}
+
+/* Foco visible para navegación por teclado y lectores de pantalla */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--penalolen-naranjo);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Cabecera institucional                                                 */
+/* ---------------------------------------------------------------------- */
+
+.muni-header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--penalolen-borde);
+  box-shadow: 0 2px 8px rgba(30, 43, 88, 0.05);
+}
+
+.muni-header__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+.muni-header__marca {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.muni-header__etiqueta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--penalolen-azul);
+  border-left: 2px solid var(--penalolen-borde);
+  padding-left: 0.85rem;
+}
+
+.muni-header__acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.muni-header__enlace {
+  color: var(--penalolen-marino);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+}
+
+.muni-header__enlace:hover {
+  color: var(--penalolen-azul);
+  background: var(--penalolen-superficie);
+}
+
+.logo-penalolen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.logo-penalolen__img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.logo-penalolen__texto {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--penalolen-marino);
+  letter-spacing: -0.02em;
 }
 
 /* Botón de modo accesibilidad (micrófono + lectura en voz alta) */
 .modo-accesibilidad {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 64px;
-  padding: 0.75rem 1.25rem;
-  border: 2px solid #486581;
-  border-radius: 8px;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--penalolen-azul);
+  border-radius: 999px;
   background: #ffffff;
-  color: #243b53;
-  font-size: 1.1rem;
+  color: var(--penalolen-azul);
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.modo-accesibilidad:hover {
+  background: #eef4fc;
 }
 
 .modo-accesibilidad--activo {
-  background: #0b5fff;
-  border-color: #0b5fff;
+  background: var(--penalolen-azul);
+  border-color: var(--penalolen-azul);
   color: #ffffff;
 }
 
-.subtitulo {
-  color: #52606d;
-  margin-top: -0.5rem;
+.modo-accesibilidad--activo:hover {
+  background: var(--penalolen-azul-hover);
 }
 
-/* Foco visible para navegación por teclado y lectores de pantalla */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline: 3px solid #102a43;
-  outline-offset: 2px;
+.enlace-panel {
+  border: 1px solid var(--penalolen-borde);
+  background: #ffffff;
+  color: var(--penalolen-marino);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
 }
+
+.enlace-panel:hover {
+  background: var(--penalolen-superficie);
+  border-color: var(--penalolen-azul);
+}
+
+/* Barra de accesibilidad visual (+a / a / -a / contraste) */
+.barra-accesibilidad {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0.75rem auto 0;
+  padding: 0 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.barra-accesibilidad__btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--penalolen-azul);
+  background: var(--penalolen-azul);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.barra-accesibilidad__btn:hover {
+  background: var(--penalolen-azul-hover);
+}
+
+.barra-accesibilidad__btn--contraste {
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
+}
+
+.barra-accesibilidad__btn--activo {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--penalolen-naranjo);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Contenedor principal y Hero                                            */
+/* ---------------------------------------------------------------------- */
+
+.app {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3rem;
+}
+
+.hero-muni {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+}
+
+.hero-muni__titulo {
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  font-weight: 300;
+  color: var(--penalolen-texto);
+  margin: 0 0 0.75rem;
+  line-height: 1.3;
+}
+
+.hero-muni__titulo strong {
+  font-weight: 700;
+  color: var(--penalolen-marino);
+}
+
+.hero-muni__destacado {
+  display: inline-block;
+  background: var(--penalolen-marino);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.05rem 0.55rem;
+  border-radius: 4px;
+}
+
+.hero-muni__horario {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--penalolen-marino);
+  margin: 0 0 1.25rem;
+}
+
+.hero-muni__instruccion {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--penalolen-texto);
+  margin: 0 0 0.75rem;
+}
+
+.hero-muni__instruccion strong {
+  font-weight: 700;
+}
+
+.subtitulo {
+  color: var(--penalolen-texto-suave);
+  margin-top: -0.35rem;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Buscador y voz                                                         */
+/* ---------------------------------------------------------------------- */
 
 .buscador {
-  margin: 1.5rem 0;
+  margin: 1rem 0 1.25rem;
+  text-align: left;
 }
 
 .buscador__voz {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .buscador__voz-ayuda {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 600;
-  color: #334e68;
+  color: var(--penalolen-marino);
 }
 
 .buscador__estado {
-  margin: 0.75rem 0 0;
+  margin: 0.5rem 0 0.75rem;
   min-height: 1.5rem;
+  text-align: center;
 }
 
 .buscador__transcripcion {
   margin: 0;
   font-size: 1.1rem;
-  color: #334e68;
+  color: var(--penalolen-marino);
   font-style: italic;
 }
 
 .buscador__sin-soporte {
   margin: 0;
   color: #7c2d12;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 /* Botón de micrófono: 80px, circular, con ícono (no depende de leer texto) */
@@ -98,22 +335,23 @@ input:focus-visible {
   min-width: 80px;
   border: none;
   border-radius: 50%;
-  background: #0b5fff;
+  background: var(--penalolen-azul);
   color: white;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 82, 180, 0.3);
 }
 
 .voz-boton:disabled {
   background: #9fb3c8;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .voz-boton--escuchando {
-  background: #b91c1c;
+  background: var(--penalolen-rojo);
 }
 
 .voz-boton__anillo {
@@ -148,64 +386,130 @@ input:focus-visible {
 
 .consulta-form {
   display: flex;
-  gap: 0.5rem;
-  margin: 1.5rem 0;
-  flex-wrap: wrap;
-}
-
-.consulta-form__ayuda {
-  margin: -1rem 0 1.5rem;
-  color: #52606d;
-  font-size: 0.95rem;
+  align-items: stretch;
+  margin: 0.75rem 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(30, 43, 88, 0.06);
 }
 
 .consulta-form input {
-  flex: 1 1 300px;
-  min-height: 64px;
-  padding: 0.6rem 0.8rem;
-  border: 1px solid #cbd2d9;
-  border-radius: 8px;
-  font-size: 1.15rem;
+  flex: 1 1 260px;
+  min-height: 56px;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--penalolen-texto);
+}
+
+.consulta-form input:focus {
+  outline: none;
 }
 
 /* Resalta el campo de texto como salida cuando la voz falla */
 .consulta-form input.consulta-form__input--alerta {
-  border: 2px solid #b91c1c;
   background: #fff5f5;
+  box-shadow: inset 0 0 0 2px var(--penalolen-rojo);
 }
 
 .consulta-form button {
-  min-height: 64px;
-  padding: 0.6rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 56px;
+  padding: 0.75rem 1.6rem;
   border: none;
-  border-radius: 8px;
-  background: #0b5fff;
-  color: white;
-  font-size: 1.15rem;
+  background: var(--penalolen-azul);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.consulta-form button:hover:not(:disabled) {
+  background: var(--penalolen-azul-hover);
+}
+
+.consulta-form button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.consulta-form__ayuda {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  color: var(--penalolen-texto-suave);
+  font-size: 0.92rem;
+}
+
+/* Sugerencias rápidas */
+.sugerencias-busqueda {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sugerencias-busqueda__titulo {
+  font-size: 0.98rem;
+  color: var(--penalolen-texto-suave);
+}
+
+.sugerencias-busqueda__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.sugerencias-busqueda__chip {
+  border: 1px solid var(--penalolen-borde);
+  background: var(--penalolen-superficie);
+  color: var(--penalolen-marino);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sugerencias-busqueda__chip:hover:not(:disabled) {
+  background: #e8f0fe;
+  border-color: var(--penalolen-azul);
+  color: var(--penalolen-azul);
 }
 
 /* Confirmación de lo escuchado + botones grandes */
 .confirmacion-voz {
+  max-width: 760px;
+  margin: 1.25rem auto;
   background: #eff6ff;
-  border: 2px solid #0b5fff;
+  border: 2px solid var(--penalolen-azul);
   border-radius: 12px;
   padding: 1.25rem;
-  margin: 1rem 0;
 }
 
 .confirmacion-voz__titulo {
   margin: 0 0 0.5rem;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: #102a43;
+  color: var(--penalolen-marino);
 }
 
 .confirmacion-voz__texto {
   margin: 0 0 1rem;
-  font-size: 1.25rem;
-  color: #334e68;
+  font-size: 1.2rem;
+  color: var(--penalolen-texto);
 }
 
 .confirmacion-voz__acciones {
@@ -218,20 +522,20 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 64px;
+  min-height: 58px;
   padding: 0.75rem 1.25rem;
   border: none;
   border-radius: 8px;
   background: #486581;
   color: white;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
 }
 
 .boton-grande--primario {
-  background: #0b5fff;
+  background: var(--penalolen-azul);
 }
 
 .boton-grande:disabled {
@@ -243,7 +547,7 @@ input:focus-visible {
 .lectura-controles {
   display: flex;
   gap: 0.75rem;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
   flex-wrap: wrap;
 }
 
@@ -251,13 +555,13 @@ input:focus-visible {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 64px;
+  min-height: 52px;
   padding: 0.6rem 1.25rem;
   border: none;
-  border-radius: 8px;
-  background: #0b5fff;
+  border-radius: 999px;
+  background: var(--penalolen-azul);
   color: white;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -266,35 +570,99 @@ input:focus-visible {
   background: #486581;
 }
 
-.consulta-form button:disabled {
-  background: #9fb3c8;
-  cursor: not-allowed;
+/* ---------------------------------------------------------------------- */
+/* Resultados y abstención                                                */
+/* ---------------------------------------------------------------------- */
+
+.estado-cargando {
+  text-align: center;
+  color: var(--penalolen-azul);
+  font-weight: 600;
+  margin: 1.5rem 0;
+}
+
+.resultado-bloque {
+  max-width: 760px;
+  margin: 1.5rem auto 0;
 }
 
 .tramite-result,
 .abstention-message {
-  background: white;
-  border: 1px solid #e4e7eb;
-  border-radius: 8px;
-  padding: 1.25rem;
+  background: #ffffff;
+  border: 1px solid var(--penalolen-borde);
+  border-top: 4px solid var(--penalolen-azul);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(30, 43, 88, 0.06);
+}
+
+.tramite-result h2 {
+  margin-top: 0;
+  color: var(--penalolen-marino);
+  font-size: 1.4rem;
+}
+
+.tramite-result h3 {
+  color: var(--penalolen-azul);
+  font-size: 1.05rem;
+  margin: 1.15rem 0 0.45rem;
+}
+
+.tramite-result ul,
+.tramite-result ol {
+  margin: 0;
+  padding-left: 1.35rem;
+}
+
+.tramite-result li {
+  margin-bottom: 0.35rem;
+}
+
+.tramite-result__enlace,
+.abstention-message__web,
+.abstention-message__telefono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+  padding: 0.6rem 1.35rem;
+  border-radius: 999px;
+  background: var(--penalolen-azul);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.tramite-result__enlace:hover,
+.abstention-message__web:hover {
+  background: var(--penalolen-azul-hover);
+}
+
+.abstention-message__telefono {
+  background: #ffffff;
+  color: var(--penalolen-azul);
+  border: 1px solid var(--penalolen-azul);
+  font-weight: 600;
+}
+
+.abstention-message__telefono:hover {
+  background: #eef4fc;
 }
 
 /* Call center: teléfono + web en la derivación */
 .abstention-message__canales {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem;
   align-items: center;
-}
-
-.abstention-message__telefono {
-  font-weight: 600;
 }
 
 /* Fichas del catálogo: solo nombre y enlace oficial, sin datos inventados */
 .tramite-result .solo-enlace-aviso {
   background: #f0f6ff;
-  border-left: 4px solid #0b5fff;
+  border-left: 4px solid var(--penalolen-azul);
   padding: 0.75rem 1rem;
   border-radius: 4px;
   margin: 0 0 1rem;
@@ -304,68 +672,329 @@ input:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-top: 1rem;
-  border-top: 1px solid #e4e7eb;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--penalolen-borde);
   padding-top: 1rem;
 }
 
 .opciones p {
   margin: 0 0 0.25rem;
   font-weight: 600;
+  color: var(--penalolen-marino);
 }
 
 .opciones button {
-  min-height: 64px;
-  padding: 0.75rem 1.25rem;
+  min-height: 54px;
+  padding: 0.7rem 1.25rem;
   border: none;
   border-radius: 8px;
-  background: #0b5fff;
+  background: var(--penalolen-azul);
   color: white;
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   text-align: left;
 }
 
 .opciones button:hover {
-  background: #0a4fd6;
+  background: var(--penalolen-azul-hover);
 }
 
 .error {
-  color: #b91c1c;
+  max-width: 760px;
+  margin: 1rem auto;
+  color: var(--penalolen-rojo);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Sección Trámites Frecuentes (estilo tarjetas portal Peñalolén)         */
+/* ---------------------------------------------------------------------- */
+
+.destacados-muni {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--penalolen-borde);
+}
+
+.destacados-muni__titulo {
+  text-align: center;
+  font-size: 1.55rem;
+  font-weight: 300;
+  color: var(--penalolen-texto);
+  margin: 0 0 1.5rem;
+}
+
+.destacados-muni__titulo strong {
+  font-weight: 700;
+  color: var(--penalolen-marino);
+}
+
+.destacados-muni__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.tarjeta-muni {
+  background: var(--penalolen-superficie);
+  border: 1px solid var(--penalolen-borde);
+  border-radius: 8px;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tarjeta-muni__icono {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--penalolen-rojo);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.tarjeta-muni h3 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: var(--penalolen-marino);
+}
+
+.tarjeta-muni h3 strong {
+  display: block;
+  font-weight: 700;
+}
+
+.tarjeta-muni__lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.tarjeta-muni__lista li {
+  border-top: 1px solid var(--penalolen-borde);
+}
+
+.tarjeta-muni__lista button,
+.tarjeta-muni__lista a {
+  width: 100%;
+  display: block;
+  background: transparent;
+  border: none;
+  padding: 0.6rem 0.25rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--penalolen-texto);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tarjeta-muni__lista button:hover,
+.tarjeta-muni__lista a:hover {
+  color: var(--penalolen-azul);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Footer institucional azul rey                                          */
+/* ---------------------------------------------------------------------- */
+
+.muni-footer {
+  background: var(--penalolen-azul);
+  color: #ffffff;
+  margin-top: auto;
+}
+
+.muni-footer__contenido {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.muni-footer__columna h3 {
+  margin: 0 0 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.muni-footer__columna ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: #e2ecff;
+}
+
+.muni-footer__columna a,
+.muni-footer__boton-link {
+  color: #ffffff;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.muni-footer__columna a:hover,
+.muni-footer__boton-link:hover {
+  text-decoration: underline;
+}
+
+.muni-footer__base {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.muni-footer__base-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.muni-footer__base-inner p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #dbeafe;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Alto contraste (accesibilidad)                                         */
+/* ---------------------------------------------------------------------- */
+
+.alto-contraste,
+.alto-contraste .muni-header,
+.alto-contraste .tramite-result,
+.alto-contraste .abstention-message,
+.alto-contraste .tarjeta-muni,
+.alto-contraste .consulta-form {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste {
+  --penalolen-texto: #ffffff;
+  --penalolen-texto-suave: #ffffff;
+  --penalolen-marino: #ffffff;
+  --penalolen-superficie: #000000;
+  --penalolen-borde: #ffdd00;
+}
+
+.alto-contraste .pagina-muni {
+  background: #000000;
+  color: #ffffff;
+}
+
+.alto-contraste .muni-header__etiqueta,
+.alto-contraste .muni-header__enlace:hover {
+  color: #ffdd00;
+}
+
+.alto-contraste .hero-muni__destacado,
+.alto-contraste .confirmacion-voz,
+.alto-contraste .tramite-result .solo-enlace-aviso,
+.alto-contraste .error {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .estado-cargando,
+.alto-contraste .buscador__sin-soporte {
+  color: #ffdd00;
+}
+
+.alto-contraste .consulta-form input.consulta-form__input--alerta {
+  background: #000000;
+  box-shadow: inset 0 0 0 2px #ffdd00;
+}
+
+.alto-contraste .consulta-form input::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+.alto-contraste .enlace-panel {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .enlace-panel:hover {
+  background: #1f1f1f;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .hero-muni__titulo,
+.alto-contraste .hero-muni__titulo strong,
+.alto-contraste .hero-muni__horario,
+.alto-contraste .hero-muni__instruccion,
+.alto-contraste .destacados-muni__titulo,
+.alto-contraste .destacados-muni__titulo strong,
+.alto-contraste .tramite-result h2,
+.alto-contraste .tramite-result h3,
+.alto-contraste .tarjeta-muni h3,
+.alto-contraste .tarjeta-muni__lista button,
+.alto-contraste .tarjeta-muni__lista a,
+.alto-contraste .logo-penalolen__texto,
+.alto-contraste .muni-header__enlace,
+.alto-contraste .consulta-form input {
+  color: #ffffff;
+}
+
+.alto-contraste .logo-penalolen__img {
+  background: #ffffff;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.alto-contraste .consulta-form button,
+.alto-contraste .tramite-result__enlace,
+.alto-contraste .abstention-message__web,
+.alto-contraste .sugerencias-busqueda__chip {
+  background: #ffdd00;
+  color: #000000;
+  border-color: #ffdd00;
 }
 
 /* ---------------------------------------------------------------------- */
 /* Panel de funcionarios (US-05)                                          */
 /* ---------------------------------------------------------------------- */
 
-.app__cabecera-acciones {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.enlace-panel {
-  border: 1px solid #9fb3c8;
-  background: #ffffff;
-  color: #243b53;
-  border-radius: 8px;
-  padding: 0.5rem 0.85rem;
-  font-size: 0.95rem;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.enlace-panel:hover {
-  background: #e6eef6;
-}
-
 .panel {
-  max-width: 860px;
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 2rem 1.25rem 3rem;
 }
 
 .panel__cabecera {
@@ -377,6 +1006,11 @@ input:focus-visible {
   margin-bottom: 1.5rem;
 }
 
+.panel__cabecera h1 {
+  margin: 0 0 0.45rem;
+  color: var(--penalolen-marino);
+}
+
 .panel__acciones-cabecera {
   display: flex;
   gap: 0.5rem;
@@ -386,24 +1020,26 @@ input:focus-visible {
 .panel-login,
 .panel-editor {
   background: #ffffff;
-  border: 1px solid #d9e2ec;
+  border: 1px solid var(--penalolen-borde);
+  border-top: 4px solid var(--penalolen-azul);
   border-radius: 12px;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   max-width: 560px;
+  box-shadow: 0 4px 16px rgba(30, 43, 88, 0.05);
 }
 
 .panel-login__ayuda,
 .panel-editor__aviso {
-  color: #52606d;
+  color: var(--penalolen-texto-suave);
   margin: 0;
   font-size: 0.95rem;
 }
 
 .panel-login__error {
-  color: #b91c1c;
+  color: var(--penalolen-rojo);
   background: #fdecec;
   border-radius: 8px;
   padding: 0.75rem;
@@ -429,7 +1065,7 @@ input:focus-visible {
 .campo select {
   font: inherit;
   padding: 0.6rem 0.7rem;
-  border: 1px solid #9fb3c8;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-weight: 400;
 }
@@ -439,14 +1075,18 @@ input:focus-visible {
 }
 
 .boton-principal {
-  background: #0b5fff;
+  background: var(--penalolen-azul);
   border: none;
   color: #ffffff;
-  border-radius: 8px;
-  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.35rem;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+.boton-principal:hover:not(:disabled) {
+  background: var(--penalolen-azul-hover);
 }
 
 .boton-principal:disabled {
@@ -456,25 +1096,28 @@ input:focus-visible {
 
 .boton-secundario {
   background: #ffffff;
-  border: 1px solid #9fb3c8;
-  color: #243b53;
-  border-radius: 8px;
-  padding: 0.55rem 0.95rem;
-  font-size: 0.95rem;
+  border: 1px solid var(--penalolen-borde);
+  color: var(--penalolen-marino);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .boton-secundario:hover {
-  background: #e6eef6;
+  background: var(--penalolen-superficie);
+  border-color: var(--penalolen-azul);
 }
 
 .boton-peligro {
   background: #ffffff;
   border: 1px solid #e6a8a8;
-  color: #b91c1c;
-  border-radius: 8px;
-  padding: 0.55rem 0.95rem;
-  font-size: 0.95rem;
+  color: var(--penalolen-rojo);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -501,9 +1144,9 @@ input:focus-visible {
 
 .panel-lista__item {
   background: #ffffff;
-  border: 1px solid #d9e2ec;
+  border: 1px solid var(--penalolen-borde);
   border-radius: 10px;
-  padding: 0.75rem 1rem;
+  padding: 0.85rem 1.1rem;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -518,7 +1161,7 @@ input:focus-visible {
 }
 
 .panel-lista__meta {
-  color: #52606d;
+  color: var(--penalolen-texto-suave);
   font-size: 0.9rem;
 }
 
@@ -535,7 +1178,7 @@ input:focus-visible {
 /* Administración de usuarios (ADR-05) */
 .panel-usuarios {
   background: #ffffff;
-  border: 1px solid #d9e2ec;
+  border: 1px solid var(--penalolen-borde);
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
@@ -555,4 +1198,89 @@ input:focus-visible {
 .campo--rol select {
   font-weight: 600;
   min-width: 140px;
+}
+
+.alto-contraste .panel-login,
+.alto-contraste .panel-editor,
+.alto-contraste .panel-usuarios,
+.alto-contraste .panel-lista__item {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .campo input,
+.alto-contraste .campo textarea,
+.alto-contraste .campo select {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .campo input::placeholder,
+.alto-contraste .campo textarea::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+.alto-contraste .boton-secundario,
+.alto-contraste .boton-peligro {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .boton-secundario:hover,
+.alto-contraste .boton-peligro:hover {
+  background: #1f1f1f;
+  border-color: #ffdd00;
+}
+
+.alto-contraste .boton-principal {
+  background: #ffdd00;
+  color: #000000;
+}
+
+.alto-contraste .boton-principal:hover:not(:disabled) {
+  background: #ffe84d;
+}
+
+.alto-contraste .panel-login__error,
+.alto-contraste .panel__mensaje {
+  background: #000000;
+  color: #ffdd00;
+  border: 1px solid #ffdd00;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Responsive                                                             */
+/* ---------------------------------------------------------------------- */
+
+@media (max-width: 780px) {
+  .destacados-muni__grid,
+  .muni-footer__contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .muni-header__etiqueta {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .consulta-form {
+    border-radius: 14px;
+    flex-direction: column;
+  }
+
+  .consulta-form input {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    padding: 0.65rem 1rem;
+  }
+
+  .consulta-form button {
+    width: 100%;
+  }
 }
