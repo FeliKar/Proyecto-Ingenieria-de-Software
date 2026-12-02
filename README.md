@@ -61,18 +61,25 @@ municipal, usa:
 npm run demo
 ```
 
-`npm run demo` levanta el backend real y Vite en modo demo, y queda disponible
-en **http://localhost:5173/demo/**. La demo corre por HTTP local (sin
-certificado) y usa un portal simulado que conserva las URLs reales del portal
-(`/Tramites` y `/Tramites/ver/<slug>`), para que el widget lea la página actual
-igual que lo hará en producción.
+`npm run demo` levanta el backend real y Vite en modo demo. Abre
+**http://localhost:5173/demo/**: la ruta redirige al portal
+(`http://localhost:5173/Tramites`). La demo corre por HTTP local (sin
+certificado) y conserva las URLs reales (`/Tramites` y
+`/Tramites/ver/<slug>`), para que el widget lea la página actual igual que en
+producción.
 
-| Escenario | Qué muestra |
+El portal se ve como el sitio municipal y el asistente se abre desde la pestaña
+**MuniChat** del borde derecho. Al abrirlo en la ficha de un trámite, responde
+directamente por esa página.
+
+Casos para probar:
+
+| Trámite | Qué muestra |
 |---|---|
 | Primera licencia clase B | Ficha completa con requisitos, pasos, vigencia y enlace oficial. |
 | Pago de permiso de circulación | La página sirve para primera vez y renovación: el widget ofrece las dos opciones en vez de adivinar. |
 | Atención veterinaria | Trámite del catálogo solo con nombre y enlace: no se inventan requisitos ni pasos. |
-| Slug inexistente | El asistente se abstiene y deriva al canal oficial. |
+| `/Tramites/ver/registro-de-mascotas` | URL inexistente: el asistente se abstiene y deriva al canal oficial. |
 
 La demo usa el backend real con los JSON de `backend/src/data` y no necesita
 red. Si tienes credenciales de Praxsuite en `backend/.env` y quieres forzar el

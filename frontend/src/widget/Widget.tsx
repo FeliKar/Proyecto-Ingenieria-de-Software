@@ -18,7 +18,7 @@ import type {
   ConsultaResponse,
   ContextoPagina,
 } from "../types/tramite";
-import { esPaginaDeTramite, leerContexto, tituloCorto } from "./contexto";
+import { esPaginaDeTramite, leerContexto } from "./contexto";
 import WidgetAbstencion from "./WidgetAbstencion";
 import WidgetFicha from "./WidgetFicha";
 
@@ -27,12 +27,6 @@ type Estado = "idle" | "loading" | "success" | "no-match" | "error";
 interface Props {
   apiBase?: string;
 }
-
-const SUGERENCIAS = [
-  "Primera licencia clase B",
-  "Permiso de circulación",
-  "Solicitud de atención veterinaria",
-];
 
 const MENSAJE_ERROR_CONEXION =
   "No pude conectar con el servidor. Revisa que esté en ejecución e inténtalo de nuevo.";
@@ -51,9 +45,8 @@ export default function Widget({ apiBase = "" }: Props) {
   const [estado, setEstado] = useState<Estado>("idle");
   const [respuesta, setRespuesta] = useState<ConsultaResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [contexto, setContexto] = useState<ContextoPagina>(() => leerContexto());
 
-  const fabRef = useRef<HTMLButtonElement>(null);
+  const lanzadorRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const contextoInicialRef = useRef(false);
@@ -73,7 +66,6 @@ export default function Widget({ apiBase = "" }: Props) {
       abortRef.current = control;
 
       const contextoActual = contextoPagina ?? leerContexto();
-      setContexto(contextoActual);
       setEstado("loading");
       setRespuesta(null);
       setError(null);
@@ -98,7 +90,6 @@ export default function Widget({ apiBase = "" }: Props) {
 
   const abrirPanel = () => {
     const contextoActual = leerContexto();
-    setContexto(contextoActual);
     setAbierto(true);
 
     // En una ficha del portal, el widget parte respondiendo sobre esa página.
@@ -111,7 +102,7 @@ export default function Widget({ apiBase = "" }: Props) {
   const cerrarPanel = useCallback(() => {
     setAbierto(false);
     detenerLectura();
-    window.requestAnimationFrame(() => fabRef.current?.focus());
+    window.requestAnimationFrame(() => lanzadorRef.current?.focus());
   }, []);
 
   useEffect(() => {
@@ -172,7 +163,6 @@ export default function Widget({ apiBase = "" }: Props) {
     }
   };
 
-  const enPaginaDeTramite = esPaginaDeTramite(contexto.url);
   const anuncio =
     estado === "loading"
       ? "Buscando información."
@@ -228,37 +218,8 @@ export default function Widget({ apiBase = "" }: Props) {
             {anuncio}
           </p>
 
-          {enPaginaDeTramite && (
-            <p className="mc-contexto">
-              <span aria-hidden="true">📍</span>{" "}
-              <span>
-                Página actual: <strong>{tituloCorto(contexto.titulo ?? "")}</strong>
-              </span>
-            </p>
-          )}
-
           {estado === "idle" && (
-            <div className="mc-bienvenida">
-              <p>
-                Hola, soy MuniChat. Te ayudo a encontrar requisitos, pasos y
-                vigencia de los trámites municipales.
-              </p>
-              <p className="mc-etiqueta">Prueba con</p>
-              <div className="mc-sugerencias">
-                {SUGERENCIAS.map((sugerencia) => (
-                  <button
-                    key={sugerencia}
-                    type="button"
-                    onClick={() => {
-                      setPregunta(sugerencia);
-                      void consultar(sugerencia);
-                    }}
-                  >
-                    {sugerencia}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <p className="mc-inicio">¿Qué trámite necesitas?</p>
           )}
 
           {estado === "loading" && (
@@ -353,28 +314,28 @@ export default function Widget({ apiBase = "" }: Props) {
       </section>
 
       <button
-        ref={fabRef}
+        ref={lanzadorRef}
         type="button"
-        className="mc-fab"
+        className="mc-lanzador"
         onClick={abrirPanel}
         aria-label="Abrir asistente MuniChat"
         aria-expanded={abierto}
         aria-controls="munichat-panel"
-        title="MuniChat"
+        aria-haspopup="dialog"
         hidden={abierto}
       >
-        <span className="mc-fab__icono" aria-hidden="true">
+        <span className="mc-lanzador__icono" aria-hidden="true">
           <svg viewBox="0 0 24 24" focusable="false">
             <path
               d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"
               fill="currentColor"
             />
-            <circle cx="8" cy="10" r="1.35" fill="#222957" />
-            <circle cx="12" cy="10" r="1.35" fill="#222957" />
-            <circle cx="16" cy="10" r="1.35" fill="#222957" />
+            <circle cx="8" cy="10" r="1.35" fill="#FF8500" />
+            <circle cx="12" cy="10" r="1.35" fill="#FF8500" />
+            <circle cx="16" cy="10" r="1.35" fill="#FF8500" />
           </svg>
         </span>
-        <span className="mc-fab__punto" aria-hidden="true" />
+        <span className="mc-lanzador__texto">MuniChat</span>
       </button>
     </div>
   );

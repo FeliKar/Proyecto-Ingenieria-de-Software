@@ -14,7 +14,6 @@ export default function WidgetFicha({
 }: Props) {
   return (
     <article className="mc-ficha">
-      <p className="mc-etiqueta">Trámite encontrado</p>
       <h3>{ficha.tramite}</h3>
 
       {ficha.solo_enlace ? (

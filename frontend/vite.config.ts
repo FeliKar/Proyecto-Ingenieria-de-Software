@@ -19,6 +19,16 @@ function portalDemo(): Plugin {
       server.middlewares.use(async (req, res, next) => {
         const original = (req.url ?? '/').split('?')[0]
         const ruta = original.replace(/\/+$/, '') || '/'
+
+        // El acceso corto de la demo abre directo el portal, sin una landing
+        // aparte que delate que se trata de una demostración.
+        if (ruta === '/demo') {
+          res.statusCode = 302
+          res.setHeader('Location', '/Tramites')
+          res.end()
+          return
+        }
+
         const esPortal =
           ruta === '/Tramites' || /^\/Tramites\/ver\/[^/]+$/.test(ruta)
 
