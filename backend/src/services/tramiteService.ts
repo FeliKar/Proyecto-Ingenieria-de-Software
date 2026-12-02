@@ -1,13 +1,19 @@
 import fichas from "../data/fichas.json";
 import catalogo from "../data/catalogo.json";
 import type { FichaTramite } from "../types/ficha";
-import { matchTramiteDetalle } from "./tramiteMatcher";
+import {
+  matchTramiteDetalle,
+  type OpcionTramite,
+  type ResultadoMatch,
+} from "./tramiteMatcher";
 import { cargarCatalogo, cargarFichasValidas } from "./fichaValidator";
 import { obtenerFichas } from "./tramitesRepository";
+import { resolverContexto, type ContextoPortal } from "./contextoPortal";
 import {
   ABSTENCION_MENSAJE,
   CANAL_DERIVACION,
   MENSAJE_AMBIGUO,
+  MENSAJE_CONTEXTO_AMBIGUO,
   MENSAJE_EMPATE,
   mensajeAmbiguoClase,
 } from "../constants/abstention";
@@ -55,25 +61,78 @@ export class TramiteService {
     return ficha ? fichaEnRespuesta(ficha) : null;
   }
 
-  consultar(pregunta: string) {
-    const { ficha, motivo, clase, opciones } = matchTramiteDetalle(
-      pregunta,
-      this.fichasDisponibles
-    );
+  /**
+   * Consulta del vecino, con el contexto opcional de la página del portal.
+   *
+   * El contexto nunca pisa una pregunta que ya identifica un trámite. Se usa
+   * cuando la pregunta viene vacía, no encuentra nada o es ambigua y la página
+   * permite elegir una de las opciones ofrecidas.
+   */
+  consultar(pregunta: string, contexto?: ContextoPortal | null) {
+    const preguntaLimpia = pregunta.trim();
+    const resultadoPregunta = preguntaLimpia
+      ? matchTramiteDetalle(preguntaLimpia, this.fichasDisponibles)
+      : null;
 
-    if (ficha) {
-      return { encontrado: true as const, ficha: fichaEnRespuesta(ficha) };
+    if (resultadoPregunta?.ficha) {
+      return fichaEncontrada(resultadoPregunta.ficha);
     }
 
-    return {
-      encontrado: false as const,
-      abstencion: true as const,
-      motivo,
-      mensaje: mensajeSinFicha(motivo, clase),
-      canal_derivacion: CANAL_DERIVACION,
-      ...(opciones ? { opciones } : {}),
-    };
+    const contextoResuelto = resolverContexto(contexto, this.fichasDisponibles);
+    if (contextoResuelto?.ficha) {
+      const opcionesPregunta = resultadoPregunta?.opciones ?? [];
+      const elContextoDesambigua =
+        preguntaLimpia.length === 0 ||
+        resultadoPregunta?.motivo === "sin-match" ||
+        opcionesPregunta.some(
+          (opcion) => opcion.id === contextoResuelto.ficha?.id
+        );
+
+      if (elContextoDesambigua) {
+        return fichaEncontrada(contextoResuelto.ficha);
+      }
+    }
+
+    if (resultadoPregunta) {
+      return respuestaSinFicha(resultadoPregunta);
+    }
+
+    if (contextoResuelto?.opciones?.length) {
+      return respuestaContextoAmbiguo(contextoResuelto.opciones);
+    }
+
+    return respuestaSinFicha({
+      ficha: null,
+      motivo: "sin-match",
+      opciones: undefined,
+    });
   }
+}
+
+function fichaEncontrada(ficha: FichaTramite) {
+  return { encontrado: true as const, ficha: fichaEnRespuesta(ficha) };
+}
+
+function respuestaSinFicha({ motivo, clase, opciones }: ResultadoMatch) {
+  return {
+    encontrado: false as const,
+    abstencion: true as const,
+    motivo,
+    mensaje: mensajeSinFicha(motivo, clase),
+    canal_derivacion: CANAL_DERIVACION,
+    ...(opciones ? { opciones } : {}),
+  };
+}
+
+function respuestaContextoAmbiguo(opciones: OpcionTramite[]) {
+  return {
+    encontrado: false as const,
+    abstencion: true as const,
+    motivo: "ambiguo" as const,
+    mensaje: MENSAJE_CONTEXTO_AMBIGUO,
+    canal_derivacion: CANAL_DERIVACION,
+    opciones,
+  };
 }
 
 function mensajeSinFicha(motivo: string, clase?: string): string {

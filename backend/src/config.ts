@@ -139,6 +139,49 @@ export const usuarios = {
 };
 
 // ---------------------------------------------------------------------------
+// Integración con el portal de trámites (widget embebible).
+// ---------------------------------------------------------------------------
+
+function listaSeparadaPorComas(valor: string | undefined): string[] {
+  return (valor ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0);
+}
+
+const origenesConfigurados = listaSeparadaPorComas(process.env.CORS_ORIGINS);
+
+/**
+ * Orígenes autorizados para consumir la API desde otro dominio.
+ *
+ * - En producción conviene definir `CORS_ORIGINS` con el portal oficial.
+ * - En desarrollo se aceptan los puertos habituales de Vite para que la demo
+ *   local funcione sin configuración.
+ * - Sin `Origin` (curl, pruebas, mismo origen) la petición siempre pasa.
+ */
+export const integracion = {
+  corsOrigenes:
+    origenesConfigurados.length > 0
+      ? origenesConfigurados
+      : process.env.NODE_ENV === "production"
+        ? []
+        : [
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "https://localhost:5173",
+            "https://127.0.0.1:5173",
+          ],
+  /** Largo máximo del título de página que envía el widget. */
+  largoTituloContexto: 200,
+  /** Largo máximo de la URL de página que envía el widget. */
+  largoUrlContexto: 1000,
+};
+
+export const servidor = {
+  puerto: numero(process.env.PORT, 3001),
+};
+
+// ---------------------------------------------------------------------------
 // Call center: se muestra junto al enlace web cuando el asistente se abstiene.
 // ---------------------------------------------------------------------------
 

@@ -41,4 +41,23 @@ describe("validarConsulta", () => {
   it("deja pasar una elección por id aunque no traiga pregunta", () => {
     assert.equal(ejecutar({ tramiteId: "primera-licencia-b" }).siguio, true);
   });
+
+  it("deja pasar el contexto de la página sin pregunta", () => {
+    const r = ejecutar({
+      contexto: { url: "http://localhost:5173/Tramites/ver/licencia-b" },
+    });
+    assert.deepEqual(r, { codigo: 0, siguio: true });
+  });
+
+  it("sigue exigiendo pregunta si el contexto viene vacío", () => {
+    assert.equal(ejecutar({ contexto: { url: "  " } }).codigo, 400);
+    assert.equal(ejecutar({ contexto: {} }).codigo, 400);
+  });
+
+  it("responde 413 si el título de contexto es demasiado largo", () => {
+    const r = ejecutar({
+      contexto: { titulo: "a".repeat(5000) },
+    });
+    assert.deepEqual(r, { codigo: 413, siguio: false });
+  });
 });

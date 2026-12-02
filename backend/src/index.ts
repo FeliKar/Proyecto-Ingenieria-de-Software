@@ -1,7 +1,6 @@
 import app from "./app";
+import { servidor } from "./config";
 
-const PORT = 3001;
-
-app.listen(PORT, () => {
-  console.log(`Backend escuchando en http://localhost:${PORT}`);
+app.listen(servidor.puerto, () => {
+  console.log(`Backend escuchando en http://localhost:${servidor.puerto}`);
 });

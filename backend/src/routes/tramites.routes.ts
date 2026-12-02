@@ -22,7 +22,7 @@ router.post(
   validarConsulta,
   async (req: Request, res: Response) => {
     try {
-      const { pregunta, tramiteId } = req.body;
+      const { pregunta, tramiteId, contexto } = req.body;
       // El servicio se crea por petición con las fichas de la fuente activa
       // (Praxsuite o JSON locales); el repositorio las mantiene en caché.
       const servicio = await TramiteService.desdeFuente();
@@ -37,7 +37,7 @@ router.post(
         return res.status(200).json({ encontrado: true, ficha });
       }
 
-      return res.status(200).json(servicio.consultar(pregunta));
+      return res.status(200).json(servicio.consultar(pregunta ?? "", contexto));
     } catch (error) {
       console.error("Error inesperado:", error);
       return res.status(500).json({ error: "Error interno del servidor." });
