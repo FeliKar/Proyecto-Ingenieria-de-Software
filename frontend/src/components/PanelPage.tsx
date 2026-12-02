@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import LoginPage from "./LoginPage";
+import LogoPenalolen from "./LogoPenalolen";
+import MuniFooter from "./MuniFooter";
 import PanelEditor from "./PanelEditor";
 import PanelUsuarios from "./PanelUsuarios";
 import {
@@ -211,36 +213,46 @@ export default function PanelPage({ onNavegar }: Props) {
   );
 
   return (
-    <main className="panel">
-      <header className="panel__cabecera">
-        <div>
-          <h1>Panel de funcionarios</h1>
-          <p className="subtitulo">
-            {usuario?.nombre} · {usuario?.rol} · datos desde{" "}
-            {origen === "praxsuite" ? "Praxsuite" : "los JSON locales"}
-          </p>
-        </div>
-        <div className="panel__acciones-cabecera">
-          {esAdmin && (
-            <button
-              type="button"
-              className="boton-secundario"
-              onClick={() => {
-                setMostrarUsuarios((v) => !v);
-                setErrorUsuarios(null);
-              }}
-            >
-              {mostrarUsuarios ? "Ocultar funcionarios" : "Funcionarios"}
+    <div className="pagina-muni">
+      <header className="muni-header">
+        <div className="muni-header__inner">
+          <div className="muni-header__marca">
+            <LogoPenalolen variant="color" />
+            <span className="muni-header__etiqueta">Panel de funcionarios</span>
+          </div>
+          <div className="panel__acciones-cabecera">
+            {esAdmin && (
+              <button
+                type="button"
+                className="boton-secundario"
+                onClick={() => {
+                  setMostrarUsuarios((v) => !v);
+                  setErrorUsuarios(null);
+                }}
+              >
+                {mostrarUsuarios ? "Ocultar funcionarios" : "Funcionarios"}
+              </button>
+            )}
+            <button type="button" className="boton-secundario" onClick={() => onNavegar("/")}>
+              Ir al asistente
             </button>
-          )}
-          <button type="button" className="boton-secundario" onClick={() => onNavegar("/")}>
-            Ir al asistente
-          </button>
-          <button type="button" className="boton-secundario" onClick={manejarSalir}>
-            Cerrar sesión
-          </button>
+            <button type="button" className="boton-secundario" onClick={manejarSalir}>
+              Cerrar sesión
+            </button>
+          </div>
         </div>
       </header>
+
+      <main className="panel">
+        <header className="panel__cabecera">
+          <div>
+            <h1>Panel de funcionarios</h1>
+            <p className="subtitulo">
+              {usuario?.nombre} · {usuario?.rol} · datos desde{" "}
+              {origen === "praxsuite" ? "Praxsuite" : "los JSON locales"}
+            </p>
+          </div>
+        </header>
 
       {mensaje && (
         <p className="panel__mensaje" role="status">
@@ -341,6 +353,8 @@ export default function PanelPage({ onNavegar }: Props) {
           </ul>
         </>
       )}
-    </main>
+      </main>
+      <MuniFooter />
+    </div>
   );
 }

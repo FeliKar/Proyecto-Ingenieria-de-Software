@@ -102,7 +102,17 @@ export default function ConsultaForm({
           disabled={disabled}
         />
         <button type="submit" disabled={disabled || !pregunta.trim()}>
-          Consultar
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            aria-hidden="true"
+            focusable="false"
+            fill="currentColor"
+          >
+            <path d="M10.5 3a7.5 7.5 0 1 0 4.74 13.3l4.23 4.23 1.06-1.06-4.23-4.23A7.5 7.5 0 0 0 10.5 3Zm0 1.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z" />
+          </svg>
+          <span>Consultar</span>
         </button>
       </form>
       <p className="consulta-form__ayuda">

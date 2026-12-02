@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import LogoPenalolen from "./LogoPenalolen";
+import MuniFooter from "./MuniFooter";
 
 /**
  * Login del funcionario (US-05).
@@ -24,18 +26,28 @@ export default function LoginPage({ error, cargando, onLogin }: Props) {
   };
 
   return (
-    <main className="panel">
-      <header className="panel__cabecera">
-        <div>
-          <h1>Panel de funcionarios</h1>
-          <p className="subtitulo">Municipalidad de Peñalolén · MuniChat</p>
+    <div className="pagina-muni">
+      <header className="muni-header">
+        <div className="muni-header__inner">
+          <div className="muni-header__marca">
+            <LogoPenalolen variant="color" />
+            <span className="muni-header__etiqueta">Panel de funcionarios</span>
+          </div>
+          <a className="enlace-panel" href="/">
+            Volver al asistente
+          </a>
         </div>
-        <a className="panel__volver" href="/">
-          Volver al asistente
-        </a>
       </header>
 
-      <form className="panel-login" onSubmit={handleSubmit}>
+      <main className="panel">
+        <header className="panel__cabecera">
+          <div>
+            <h1>Panel de funcionarios</h1>
+            <p className="subtitulo">Municipalidad de Peñalolén · MuniChat</p>
+          </div>
+        </header>
+
+        <form className="panel-login" onSubmit={handleSubmit}>
         <h2>Iniciar sesión</h2>
         <p className="panel-login__ayuda">
           Entra con tu usuario municipal para actualizar el catálogo de
@@ -78,5 +90,8 @@ export default function LoginPage({ error, cargando, onLogin }: Props) {
         </button>
       </form>
     </main>
+
+    <MuniFooter />
+  </div>
   );
 }
