@@ -98,6 +98,13 @@ export const praxsuite = {
   },
 };
 
+if (process.env.NODE_ENV === "production" && !praxsuite.habilitado) {
+  throw new Error("PRAXSUITE_API_KEY es obligatoria en producción.");
+}
+if (process.env.NODE_ENV === "production" && !process.env.JWT_SECRET?.trim()) {
+  throw new Error("JWT_SECRET es obligatorio en producción.");
+}
+
 // ---------------------------------------------------------------------------
 // Panel de funcionarios (US-05): los vecinos no inician sesión.
 // ---------------------------------------------------------------------------

@@ -52,6 +52,27 @@ Para comprobar que el backend levantó, abre http://localhost:3001/api/health: d
 
 Si el puerto 5173 está ocupado, Vite usa el siguiente libre (5174, 5175…) y lo muestra en la terminal.
 
+## Despliegue en Render
+
+Crea un Web Service de Node conectado a `main`. Deja vacío **Root Directory**.
+Usa Node 24 (`NODE_VERSION=24`) y configura:
+
+| Campo | Valor |
+|---|---|
+| Build Command | `npm ci --prefix backend --omit=dev && npm ci --prefix frontend --include=dev && npm --prefix frontend run build` |
+| Start Command | `npm --prefix backend start` |
+| Health Check Path | `/api/health` |
+
+En **Environment**, define `NODE_ENV=production`, una `PRAXSUITE_API_KEY`
+del servidor y un `JWT_SECRET` aleatorio y estable. Render asigna `PORT`.
+Si usas otro workspace, configura el gateway y las tablas correspondientes.
+En producción el panel consulta Praxsuite para autenticar a los funcionarios
+y guardar sus cambios. Los datos locales están destinados al desarrollo.
+
+Abre la URL HTTPS de Render. Comprueba que `/api/tramites/estado` muestra
+`praxsuite`, realiza una consulta y abre `/panel` directamente para probar
+el ingreso de un funcionario. Este servicio publica el asistente independiente.
+
 ## Demo local con el portal simulado
 
 Para mostrar el widget dentro de un portal de trámites sin tocar el sitio

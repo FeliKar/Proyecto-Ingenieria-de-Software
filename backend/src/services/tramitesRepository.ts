@@ -302,6 +302,7 @@ async function resolver(): Promise<Cache> {
     const fichas = await cargarDesdePraxsuite();
     return { at: Date.now(), fichas, origen: "praxsuite" };
   } catch (error) {
+    if (process.env.NODE_ENV === "production") throw error;
     console.warn(
       `Praxsuite no disponible, se usan los JSON locales: ${
         error instanceof Error ? error.message : String(error)
