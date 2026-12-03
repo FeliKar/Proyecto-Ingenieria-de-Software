@@ -37,14 +37,16 @@ function texto(valor: unknown): string {
   return typeof valor === "string" ? valor : "";
 }
 
-/** `EnlaceOficial` puede llegar como objeto `{url, label}` o como su JSON serializado. */
+/** Prax devuelve enlaces como texto, objetos {url, label} o cualquiera de ellos serializado como JSON. */
 function urlOficial(valor: unknown): string {
   if (typeof valor === "string") {
     const crudo = valor.trim();
     if (!crudo) return "";
     try {
-      const objeto = JSON.parse(crudo) as { url?: unknown };
-      if (objeto && typeof objeto.url === "string") return objeto.url;
+      const objeto: unknown = JSON.parse(crudo);
+      if (typeof objeto === "string") return objeto.trim();
+      if (objeto && typeof objeto === "object" && "url" in objeto &&
+          typeof objeto.url === "string") return objeto.url.trim();
     } catch {
       // No era JSON: se asume una URL plana.
     }
@@ -52,7 +54,7 @@ function urlOficial(valor: unknown): string {
   }
   if (valor && typeof valor === "object" && "url" in valor) {
     const url = (valor as { url?: unknown }).url;
-    return typeof url === "string" ? url : "";
+    return typeof url === "string" ? url.trim() : "";
   }
   return "";
 }
