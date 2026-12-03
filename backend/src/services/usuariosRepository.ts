@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { panel, praxsuite, usuarios } from "../config";
 import { consultarTabla } from "./tramitesRepository";
-import { ejecutarPraxql, texto } from "./praxsuiteEscritura";
+import { ejecutarMutacion } from "./praxsuiteEscritura";
 
 /**
  * Funcionarios que pueden iniciar sesión al panel (US-05).
@@ -102,8 +102,10 @@ export async function buscarUsuarioPorEmail(
         .filter((u): u is UsuarioFuncionario => u !== null)
         .find((u) => u.email === buscado);
       if (encontrado) return encontrado;
+      if (process.env.NODE_ENV === "production") return null;
       // Sin coincidencia en Praxsuite se sigue con el archivo local.
     } catch (error) {
+      if (process.env.NODE_ENV === "production") return null;
       console.warn(
         `Praxsuite no respondió al leer usuarios, se usa el archivo local: ${
           error instanceof Error ? error.message : String(error)
@@ -152,7 +154,9 @@ export async function listarUsuarios(): Promise<UsuarioPublico[]> {
           .map(usuarioPublico)
           .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
       }
+      if (process.env.NODE_ENV === "production") return [];
     } catch (error) {
+      if (process.env.NODE_ENV === "production") throw error;
       console.warn(
         `Praxsuite no respondió al listar usuarios, se usa el archivo local: ${
           error instanceof Error ? error.message : String(error)
@@ -179,9 +183,11 @@ export async function actualizarRol(
 ): Promise<UsuarioPublico> {
   if (praxsuite.habilitado) {
     try {
-      await ejecutarPraxql(
-        `UPDATE ${usuarios.tabla} SET Rol = ${texto(rol)} WHERE ID = ${texto(id)}`
-      );
+      await ejecutarMutacion(usuarios.tabla, {
+        type: "update",
+        set: { Rol: rol },
+        where: [{ field: "ID", op: "eq", value: id }],
+      });
     } catch (error) {
       throw new ErrorUsuarios(
         502,

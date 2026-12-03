@@ -1,5 +1,8 @@
 import express from "express";
 import cors from "cors";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import authRoutes from "./routes/auth.routes";
 import panelRoutes from "./routes/panel.routes";
 import tramitesRoutes from "./routes/tramites.routes";
@@ -30,5 +33,16 @@ app.use("/api/panel", panelRoutes);
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
+
+if (process.env.NODE_ENV === "production") {
+  const dist = fileURLToPath(new URL("../../frontend/dist/", import.meta.url));
+  const index = resolve(dist, "index.html");
+  if (!existsSync(index)) throw new Error("Compila el frontend antes de iniciar el servidor.");
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "Ruta de API no encontrada." });
+  });
+  app.use(express.static(dist));
+  app.get("/panel", (_req, res) => res.sendFile(index));
+}
 
 export default app;
