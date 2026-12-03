@@ -5,8 +5,10 @@
   "scripts": {
     "test": "npm --prefix backend test && npm --prefix frontend test",
     "dev": "concurrently \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "demo": "concurrently \"npm:dev:backend\" \"npm:demo:frontend\"",
     "dev:backend": "npm --prefix backend run dev",
-    "dev:frontend": "npm --prefix frontend run dev"
+    "dev:frontend": "npm --prefix frontend run dev",
+    "demo:frontend": "npm --prefix frontend run demo"
   },
   "repository": {
     "type": "git",

@@ -39,6 +39,7 @@ export default function TramiteResult({ ficha }: Props) {
 
       {ficha.enlace_oficial && (
         <a
+          className="tramite-result__enlace"
           href={ficha.enlace_oficial}
           target="_blank"
           rel="noopener noreferrer"

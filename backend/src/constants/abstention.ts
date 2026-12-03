@@ -7,6 +7,9 @@ export const MENSAJE_AMBIGUO =
 export const MENSAJE_EMPATE =
   "Encontré varios trámites que podrían ser el que buscas. Elige uno de ellos en la pantalla.";
 
+export const MENSAJE_CONTEXTO_AMBIGUO =
+  "Esta página corresponde a un trámite que tiene más de una versión. ¿Necesitas hacerlo por primera vez o quieres renovarlo? Elige una de las opciones.";
+
 export function mensajeAmbiguoClase(clase: string): string {
   return `Encontré varios trámites para licencia clase ${clase.toUpperCase()}. ¿Necesitas tu primera licencia o quieres renovar la licencia? Indicame cuál es tu caso para poder ayudarte mejor.`;
 }

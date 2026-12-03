@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#222957" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Trámites y servicios | Municipalidad de Peñalolén</title>
+    <link rel="stylesheet" href="/demo/portal.css" />
+  </head>
+  <body class="portal-page">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="sitio-cabecera">
+      <div class="barra-superior">
+        <div class="contenedor barra-superior__interior">
+          <span>Trámites y servicios en línea</span>
+          <a class="barra-superior__contacto" href="tel:+56224868000">
+            <span aria-hidden="true">☎</span> +56 2 2486 8000
+          </a>
+        </div>
+      </div>
+
+      <div class="contenedor marca">
+        <a
+          class="marca__logo"
+          href="/Tramites"
+          aria-label="Ir al inicio del portal de trámites"
+        >
+          <span class="marca__escudo" aria-hidden="true">P</span>
+          <span>
+            <strong>Municipalidad de Peñalolén</strong>
+            <small>Trámites y servicios</small>
+          </span>
+        </a>
+
+        <nav class="nav-principal" aria-label="Navegación principal">
+          <a href="/Tramites">Trámites</a>
+          <a href="/Tramites#canales">Canales de atención</a>
+          <a
+            href="https://www.penalolen.cl/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Sitio municipal</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido" class="contenedor portal-contenido"></main>
+
+    <footer class="sitio-pie">
+      <div class="contenedor sitio-pie__interior">
+        <div>
+          <strong>Municipalidad de Peñalolén</strong>
+          <p>Trámites y servicios municipales.</p>
+        </div>
+        <div>
+          <p>Atención municipal</p>
+          <p>
+            <a href="tel:+56224868000">+56 2 2486 8000</a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://www.penalolen.cl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >www.penalolen.cl</a
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <munichat-widget></munichat-widget>
+    <script type="module" src="/demo/portal.ts"></script>
+  </body>
+</html>

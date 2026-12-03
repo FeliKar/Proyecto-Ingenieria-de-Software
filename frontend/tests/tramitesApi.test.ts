@@ -81,6 +81,72 @@ test("al elegir una opción se consulta por id, también sin sesión", async () 
   }
 });
 
+test("envía la URL y el título de la página como contexto", async () => {
+  const restaurar = conFetchFalso(async (_url, init) => {
+    assert.deepEqual(JSON.parse(String(init?.body)), {
+      pregunta: "",
+      contexto: {
+        url: "http://localhost:5173/Tramites/ver/pago-permiso-de-circulacion",
+        titulo: "Pago permiso de circulación",
+      },
+    });
+    return new Response(JSON.stringify(respuestaNoMatch), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  });
+  try {
+    await consultarTramite("", undefined, {
+      contexto: {
+        url: "  http://localhost:5173/Tramites/ver/pago-permiso-de-circulacion ",
+        titulo: "  Pago permiso de circulación  ",
+      },
+    });
+  } finally {
+    restaurar();
+  }
+});
+
+test("omite el contexto vacío y respeta apiBase", async () => {
+  const restaurar = conFetchFalso(async (url, init) => {
+    assert.equal(
+      url,
+      "https://api.ejemplo.cl/api/tramites/consultar"
+    );
+    assert.deepEqual(JSON.parse(String(init?.body)), { pregunta: "licencia" });
+    return new Response(JSON.stringify(respuestaNoMatch), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+  });
+  try {
+    await consultarTramite("licencia", undefined, {
+      apiBase: "https://api.ejemplo.cl/",
+      contexto: { url: "  ", titulo: "" },
+    });
+  } finally {
+    restaurar();
+  }
+});
+
+test("el error 429 incluye el mensaje del servidor", async () => {
+  const restaurar = conFetchFalso(
+    async () =>
+      new Response(JSON.stringify({ error: "Demasiadas consultas" }), {
+        status: 429,
+        headers: { "Content-Type": "application/json" },
+      })
+  );
+  try {
+    await assert.rejects(
+      consultarTramite("licencia"),
+      /Error del servidor: 429: Demasiadas consultas/
+    );
+  } finally {
+    restaurar();
+  }
+});
+
 test("un error del servidor se propaga como excepción", async () => {
   const restaurar = conFetchFalso(async () => new Response("falló", { status: 500 }));
   try {

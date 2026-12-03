@@ -24,7 +24,12 @@ export default function AbstentionMessage({
       <h3>{canal.nombre}</h3>
       <p>{canal.descripcion}</p>
       <div className="abstention-message__canales">
-        <a href={canal.url} target="_blank" rel="noopener noreferrer">
+        <a
+          className="abstention-message__web"
+          href={canal.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Ir al canal oficial
         </a>
         {canal.telefono && (
