@@ -247,6 +247,7 @@ async function escribirEnFuente(
       else if (modo === "actualizar") await actualizarFichaEnPraxsuite(payload);
       else await eliminarFichaEnPraxsuite(ficha.id);
     } catch (error) {
+      invalidarCache();
       throw new ErrorPanel(
         502,
         `No se pudo guardar en Praxsuite: ${

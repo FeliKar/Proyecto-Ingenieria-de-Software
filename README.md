@@ -65,7 +65,9 @@ Usa Node 24 (`NODE_VERSION=24`) y configura:
 
 En **Environment**, define `NODE_ENV=production`, una `PRAXSUITE_API_KEY`
 del servidor y un `JWT_SECRET` aleatorio y estable. Render asigna `PORT`.
-Si usas otro workspace, configura el gateway y las tablas correspondientes.
+Configura también `PRAXSUITE_TABLE_USUARIOS` con el UUID de la tabla
+`Usuarios` creada en Prax. La clave debe tener lectura y escritura en las
+tablas del panel. Si usas otro workspace, configura el gateway y las demás tablas.
 En producción el panel consulta Praxsuite para autenticar a los funcionarios
 y guardar sus cambios. Los datos locales están destinados al desarrollo.
 

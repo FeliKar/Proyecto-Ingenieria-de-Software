@@ -48,8 +48,8 @@ Detalles:
   con token pero sin rol, 403. Las rutas son `GET /api/panel/usuarios` y
   `PUT /api/panel/usuarios/:id/rol`; el borrado de trámites también pasa por
   `requiereRol("admin")`.
-- El cambio de rol se escribe en la fuente activa: PraxQL
-  `UPDATE Usuarios SET Rol = … WHERE ID = …`, o sobrescribiendo el JSON local
+- El cambio de rol se escribe en la fuente activa mediante una mutación JSON
+  PraxQL de tipo `update`, filtrada por `ID`, o sobrescribiendo el JSON local
   conservando el hash de la contraseña.
 - **Nadie puede cambiar su propio rol.** El backend lo rechaza con 400: si el
   único administrador se degradara, el equipo se quedaría sin nadie que pudiera

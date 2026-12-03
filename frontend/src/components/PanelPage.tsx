@@ -135,7 +135,7 @@ export default function PanelPage({
       setUsuario(nuevo);
       setEstado("panel");
     } catch (err) {
-      setErrorLogin(mensajeDe(err, "No se pudo conectar con el servidor."));
+      setErrorLogin(err instanceof ErrorApi ? err.message : "No se pudo conectar con el servidor.");
     } finally {
       setEntrando(false);
     }

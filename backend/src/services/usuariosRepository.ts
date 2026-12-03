@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { panel, praxsuite, usuarios } from "../config";
 import { consultarTabla } from "./tramitesRepository";
-import { ejecutarPraxql, texto } from "./praxsuiteEscritura";
+import { ejecutarMutacion } from "./praxsuiteEscritura";
 
 /**
  * Funcionarios que pueden iniciar sesión al panel (US-05).
@@ -183,9 +183,11 @@ export async function actualizarRol(
 ): Promise<UsuarioPublico> {
   if (praxsuite.habilitado) {
     try {
-      await ejecutarPraxql(
-        `UPDATE ${usuarios.tabla} SET Rol = ${texto(rol)} WHERE ID = ${texto(id)}`
-      );
+      await ejecutarMutacion(usuarios.tabla, {
+        type: "update",
+        set: { Rol: rol },
+        where: [{ field: "ID", op: "eq", value: id }],
+      });
     } catch (error) {
       throw new ErrorUsuarios(
         502,
