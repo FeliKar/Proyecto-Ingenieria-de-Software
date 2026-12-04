@@ -105,11 +105,13 @@ export async function buscarUsuarioPorEmail(
       if (process.env.NODE_ENV === "production") return null;
       // Sin coincidencia en Praxsuite se sigue con el archivo local.
     } catch (error) {
-      if (process.env.NODE_ENV === "production") return null;
+      const detalle = error instanceof Error ? error.message : String(error);
+      if (process.env.NODE_ENV === "production") {
+        console.error(`Praxsuite no respondió al leer usuarios: ${detalle}`);
+        return null;
+      }
       console.warn(
-        `Praxsuite no respondió al leer usuarios, se usa el archivo local: ${
-          error instanceof Error ? error.message : String(error)
-        }`
+        `Praxsuite no respondió al leer usuarios, se usa el archivo local: ${detalle}`
       );
     }
   }

@@ -7,8 +7,8 @@ import { integracion } from "../config";
 export const LARGO_MAXIMO_PREGUNTA = 300;
 
 interface ContextoRecibido {
-  url?: string;
-  titulo?: string;
+  url: string;
+  titulo: string;
 }
 
 function leerContexto(valor: unknown): ContextoRecibido | null {
